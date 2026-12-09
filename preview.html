@@ -1,0 +1,209 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tarwot Design System — Token Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens.css" />
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--tarwot-surface-light); color: var(--tarwot-text-body); font-family: var(--tarwot-font-body); line-height: 1.4; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: var(--tarwot-space-1000) var(--tarwot-space-600) var(--tarwot-space-1500); }
+    h1, h2, h3 { font-family: var(--tarwot-font-heading); color: var(--tarwot-text-heading); margin: 0; }
+    h1 { font-size: 40px; line-height: 1.1; margin-bottom: var(--tarwot-space-200); }
+    h2 { font-size: 24px; margin: var(--tarwot-space-1000) 0 var(--tarwot-space-400); }
+    h3 { font-size: 14px; margin: 0 0 var(--tarwot-space-200); color: var(--tarwot-text-body); font-weight: 600; }
+    p.lead { margin: 0 0 var(--tarwot-space-800); color: var(--tarwot-text-body); max-width: 720px; }
+    .meta { display: inline-flex; gap: var(--tarwot-space-200); align-items: center; font-size: 12px; color: var(--tarwot-text-placeholder); margin-bottom: var(--tarwot-space-600); }
+    .pill { padding: 4px 10px; border-radius: var(--tarwot-radius-pill); background: var(--tarwot-surface-brand-light); color: var(--tarwot-text-brand); font-weight: 600; font-size: 11px; }
+    .section { background: var(--tarwot-surface-card); border: var(--tarwot-border-width-25) solid var(--tarwot-border-card-light); border-radius: var(--tarwot-radius-300); padding: var(--tarwot-space-600); margin-bottom: var(--tarwot-space-600); }
+    .scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--tarwot-space-200); margin-bottom: var(--tarwot-space-500); }
+    .swatch { border-radius: var(--tarwot-radius-200); overflow: hidden; border: 1px solid rgba(0,0,0,0.06); background: #fff; }
+    .swatch-color { height: 64px; }
+    .swatch-meta { padding: 8px; font-size: 10px; line-height: 1.35; }
+    .swatch-name { font-weight: 600; color: var(--tarwot-text-heading); display: block; }
+    .swatch-val { color: var(--tarwot-text-placeholder); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tarwot-space-600); }
+    .type-sample { padding: var(--tarwot-space-500); border-radius: var(--tarwot-radius-200); background: var(--tarwot-surface-light); border: 1px solid var(--tarwot-border-card-light); }
+    .label { font-size: 11px; color: var(--tarwot-text-placeholder); margin-bottom: 6px; display: block; }
+    .heading-sample { font-family: var(--tarwot-font-heading); font-size: 32px; color: var(--tarwot-text-heading); margin: 0 0 8px; }
+    .body-sample { font-family: var(--tarwot-font-body); font-size: 16px; color: var(--tarwot-text-body); margin: 0; }
+    .weights { display: flex; gap: var(--tarwot-space-500); flex-wrap: wrap; margin-top: var(--tarwot-space-400); }
+    .weight { min-width: 120px; }
+    .weight .big { font-size: 28px; color: var(--tarwot-text-heading); margin-bottom: 4px; }
+    .space-row { display: flex; align-items: center; gap: var(--tarwot-space-300); margin-bottom: 8px; font-size: 12px; }
+    .space-bar { height: 16px; background: var(--tarwot-surface-brand); border-radius: 3px; min-width: 2px; }
+    .space-name { width: 170px; color: var(--tarwot-text-body); font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; }
+    .space-val { width: 44px; color: var(--tarwot-text-placeholder); font-size: 11px; }
+    .radius-row { display: flex; gap: var(--tarwot-space-500); flex-wrap: wrap; align-items: flex-end; }
+    .radius-box { width: 96px; height: 72px; background: var(--tarwot-surface-brand-light); border: var(--tarwot-border-width-50) solid var(--tarwot-border-brand-dark); display:flex; align-items:end; justify-content:center; padding-bottom:8px; font-size:10px; color:var(--tarwot-text-brand); font-family: ui-monospace, monospace; }
+    .token-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .token-table th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--tarwot-border-card-light); color: var(--tarwot-text-heading); font-family: var(--tarwot-font-heading); }
+    .token-table td { padding: 10px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+    .token-table code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; color: var(--tarwot-text-body); }
+    .dot { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); display: inline-block; vertical-align: middle; }
+    @media (max-width: 900px) { .scale { grid-template-columns: repeat(5, minmax(0,1fr)); } .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .scale { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="meta"><span class="pill">Tarwot</span><span>Design System Tokens • extracted from Figma Variables</span></div>
+    <h1>Tarwot Design System</h1>
+    <p class="lead">Visual preview of the primitives translated from the TARWOT Figma file: colors, typography, spacing, radii, and border widths. Source of truth: <code>tokens.css</code>.</p>
+
+    <div class="section">
+      <h2 style="margin-top:0">Colors — Brand (Cyan)</h2>
+      <div class="scale">
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-50)"></div><div class="swatch-meta"><span class="swatch-name">50</span><span class="swatch-val">#E6FFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-100)"></div><div class="swatch-meta"><span class="swatch-name">100</span><span class="swatch-val">#B0FFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-200)"></div><div class="swatch-meta"><span class="swatch-name">200</span><span class="swatch-val">#8AFFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-300)"></div><div class="swatch-meta"><span class="swatch-name">300</span><span class="swatch-val">#54FFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-400)"></div><div class="swatch-meta"><span class="swatch-name">400</span><span class="swatch-val">#33FFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-500)"></div><div class="swatch-meta"><span class="swatch-name">500</span><span class="swatch-val">#00FFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-600)"></div><div class="swatch-meta"><span class="swatch-name">600</span><span class="swatch-val">#00E8E8</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-700)"></div><div class="swatch-meta"><span class="swatch-name">700</span><span class="swatch-val">#00B5B5</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-800)"></div><div class="swatch-meta"><span class="swatch-name">800</span><span class="swatch-val">#008C8C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-cyan-900)"></div><div class="swatch-meta"><span class="swatch-name">900</span><span class="swatch-val">#006B6B</span></div></div>
+      </div>
+
+      <h2>Colors — Accent (Blue)</h2>
+      <div class="scale">
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-50)"></div><div class="swatch-meta"><span class="swatch-name">50</span><span class="swatch-val">#E6F2F6</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-100)"></div><div class="swatch-meta"><span class="swatch-name">100</span><span class="swatch-val">#B0D6E4</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-200)"></div><div class="swatch-meta"><span class="swatch-name">200</span><span class="swatch-val">#8AC2D7</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-300)"></div><div class="swatch-meta"><span class="swatch-name">300</span><span class="swatch-val">#54A7C4</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-400)"></div><div class="swatch-meta"><span class="swatch-name">400</span><span class="swatch-val">#3395B9</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-500)"></div><div class="swatch-meta"><span class="swatch-name">500</span><span class="swatch-val">#007BA7</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-600)"></div><div class="swatch-meta"><span class="swatch-name">600</span><span class="swatch-val">#007098</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-700)"></div><div class="swatch-meta"><span class="swatch-name">700</span><span class="swatch-val">#005777</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-800)"></div><div class="swatch-meta"><span class="swatch-name">800</span><span class="swatch-val">#00445C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-blue-900)"></div><div class="swatch-meta"><span class="swatch-name">900</span><span class="swatch-val">#003446</span></div></div>
+      </div>
+
+      <h2>Colors — Neutral (Black / White)</h2>
+      <div class="scale">
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-50)"></div><div class="swatch-meta"><span class="swatch-name">Black 50</span><span class="swatch-val">#E6E6E7</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-100)"></div><div class="swatch-meta"><span class="swatch-name">100</span><span class="swatch-val">#B0B1B4</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-200)"></div><div class="swatch-meta"><span class="swatch-name">200</span><span class="swatch-val">#8A8C90</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-300)"></div><div class="swatch-meta"><span class="swatch-name">300</span><span class="swatch-val">#54575D</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-400)"></div><div class="swatch-meta"><span class="swatch-name">400</span><span class="swatch-val">#33363D</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-500)"></div><div class="swatch-meta"><span class="swatch-name">500</span><span class="swatch-val">#00040D</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-600)"></div><div class="swatch-meta"><span class="swatch-name">600</span><span class="swatch-val">#00040C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-700)"></div><div class="swatch-meta"><span class="swatch-name">700</span><span class="swatch-val">#000309</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-800)"></div><div class="swatch-meta"><span class="swatch-name">800</span><span class="swatch-val">#000207</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-black-900)"></div><div class="swatch-meta"><span class="swatch-name">900</span><span class="swatch-val">#000205</span></div></div>
+      </div>
+      <div class="scale">
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-white-500); border-bottom:1px solid #eee"></div><div class="swatch-meta"><span class="swatch-name">White 500</span><span class="swatch-val">#FFFFFF</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-white-600)"></div><div class="swatch-meta"><span class="swatch-name">600</span><span class="swatch-val">#E8E8E8</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-white-700)"></div><div class="swatch-meta"><span class="swatch-name">700</span><span class="swatch-val">#B5B5B5</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-white-800)"></div><div class="swatch-meta"><span class="swatch-name">800</span><span class="swatch-val">#8C8C8C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-white-900)"></div><div class="swatch-meta"><span class="swatch-name">900</span><span class="swatch-val">#6B6B6B</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-bg); border-bottom:1px solid #eee"></div><div class="swatch-meta"><span class="swatch-name">Background</span><span class="swatch-val">#FAFAFA</span></div></div>
+      </div>
+
+      <h2>Colors — Feedback (Error / Warning / Success / Action Yellow)</h2>
+      <div class="scale">
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-red-50)"></div><div class="swatch-meta"><span class="swatch-name">Error 50</span><span class="swatch-val">#FFEAEA</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-red-500)"></div><div class="swatch-meta"><span class="swatch-name">Error 500</span><span class="swatch-val">#FF2C2C</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-red-900)"></div><div class="swatch-meta"><span class="swatch-name">Error 900</span><span class="swatch-val">#6B1212</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-orange-50)"></div><div class="swatch-meta"><span class="swatch-name">Warn 50</span><span class="swatch-val">#FDEDE8</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-orange-500)"></div><div class="swatch-meta"><span class="swatch-name">Warn 500</span><span class="swatch-val">#EB4E14</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-orange-900)"></div><div class="swatch-meta"><span class="swatch-name">Warn 900</span><span class="swatch-val">#632108</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-green-50)"></div><div class="swatch-meta"><span class="swatch-name">Success 50</span><span class="swatch-val">#EDF8EC</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-green-500)"></div><div class="swatch-meta"><span class="swatch-name">Success 500</span><span class="swatch-val">#4BB543</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-yellow-500)"></div><div class="swatch-meta"><span class="swatch-name">Yellow 500</span><span class="swatch-val">#E9D502</span></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:var(--tarwot-color-yellow-100)"></div><div class="swatch-meta"><span class="swatch-name">Yellow 100</span><span class="swatch-val">#F8F2B1</span></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="margin-top:0">Typography</h2>
+      <div class="grid-2">
+        <div class="type-sample">
+          <span class="label">Heading — Asta Sans (var(--tarwot-font-heading))</span>
+          <p class="heading-sample">The quick brown fox jumps over the lazy dog</p>
+          <div class="weights" style="font-family:var(--tarwot-font-heading)">
+            <div class="weight"><div class="big" style="font-weight:400">Aa</div><div class="label">Regular 400</div></div>
+            <div class="weight"><div class="big" style="font-weight:500">Aa</div><div class="label">Medium 500</div></div>
+            <div class="weight"><div class="big" style="font-weight:600">Aa</div><div class="label">Semibold 600</div></div>
+            <div class="weight"><div class="big" style="font-weight:700">Aa</div><div class="label">Bold 700</div></div>
+          </div>
+        </div>
+        <div class="type-sample">
+          <span class="label">Body — General Sans (var(--tarwot-font-body))</span>
+          <p class="body-sample">The quick brown fox jumps over the lazy dog. 0123456789</p>
+          <p class="body-sample" style="margin-top:10px; font-size:14px; color:var(--tarwot-text-placeholder)">Used for body copy, labels, and UI text.</p>
+          <div class="weights" style="font-family:var(--tarwot-font-body)">
+            <div class="weight"><div class="big" style="font-weight:400">Aa</div><div class="label">Regular 400</div></div>
+            <div class="weight"><div class="big" style="font-weight:500">Aa</div><div class="label">Medium 500</div></div>
+            <div class="weight"><div class="big" style="font-weight:600">Aa</div><div class="label">Semibold 600</div></div>
+            <div class="weight"><div class="big" style="font-weight:700">Aa</div><div class="label">Bold 700</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="margin-top:0">Spacing / Scale</h2>
+      <div class="space-row"><span class="space-name">--tarwot-space-0</span><span class="space-val">0</span><div class="space-bar" style="width:2px; opacity:.3"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-25</span><span class="space-val">1</span><div class="space-bar" style="width:1px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-50</span><span class="space-val">2</span><div class="space-bar" style="width:2px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-100</span><span class="space-val">4</span><div class="space-bar" style="width:4px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-200</span><span class="space-val">8</span><div class="space-bar" style="width:8px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-300</span><span class="space-val">12</span><div class="space-bar" style="width:12px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-400</span><span class="space-val">16</span><div class="space-bar" style="width:16px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-500</span><span class="space-val">20</span><div class="space-bar" style="width:20px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-600</span><span class="space-val">24</span><div class="space-bar" style="width:24px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-700</span><span class="space-val">28</span><div class="space-bar" style="width:28px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-800</span><span class="space-val">32</span><div class="space-bar" style="width:32px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-900</span><span class="space-val">36</span><div class="space-bar" style="width:36px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1000</span><span class="space-val">40</span><div class="space-bar" style="width:40px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1100</span><span class="space-val">48</span><div class="space-bar" style="width:48px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1200</span><span class="space-val">56</span><div class="space-bar" style="width:56px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1300</span><span class="space-val">64</span><div class="space-bar" style="width:64px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1400</span><span class="space-val">72</span><div class="space-bar" style="width:72px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1500</span><span class="space-val">96</span><div class="space-bar" style="width:96px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1600</span><span class="space-val">128</span><div class="space-bar" style="width:128px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1700</span><span class="space-val">256</span><div class="space-bar" style="width:256px"></div></div>
+      <div class="space-row"><span class="space-name">--tarwot-space-1800</span><span class="space-val">512</span><div class="space-bar" style="width:320px"></div></div>
+    </div>
+
+    <div class="section">
+      <h2 style="margin-top:0">Border radius</h2>
+      <div class="radius-row">
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-none)">0</div><div class="label" style="margin-top:8px">none</div></div>
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-50)">2</div><div class="label" style="margin-top:8px">50</div></div>
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-100)">4</div><div class="label" style="margin-top:8px">100</div></div>
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-200)">8</div><div class="label" style="margin-top:8px">200</div></div>
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-300)">12</div><div class="label" style="margin-top:8px">300</div></div>
+        <div><div class="radius-box" style="border-radius:var(--tarwot-radius-pill); width:120px;">512</div><div class="label" style="margin-top:8px">pill</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 style="margin-top:0">Mapped (context) tokens — sample</h2>
+      <table class="token-table">
+        <tr><th>Role</th><th>Token</th><th>Value</th></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-text-heading)"></span></td><td><code>--tarwot-text-heading</code></td><td>#00040D</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-text-body)"></span></td><td><code>--tarwot-text-body</code></td><td>#33363D</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-surface-brand)"></span></td><td><code>--tarwot-surface-brand</code></td><td>#00FFFF</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-surface-brand-dark)"></span></td><td><code>--tarwot-surface-brand-dark</code></td><td>#006B6B</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-surface-information)"></span></td><td><code>--tarwot-surface-information</code></td><td>#007BA7</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-text-error)"></span></td><td><code>--tarwot-text-error</code></td><td>#FF2C2C</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-text-success)"></span></td><td><code>--tarwot-text-success</code></td><td>#4BB543</td></tr>
+        <tr><td><span class="dot" style="background:var(--tarwot-surface-card); box-shadow:inset 0 0 0 1px #ddd"></span></td><td><code>--tarwot-surface-card</code></td><td>#FFFFFF</td></tr>
+      </table>
+    </div>
+
+    <p style="font-size:12px; color:var(--tarwot-text-placeholder); margin-top:24px;">Source: <a href="https://www.figma.com/design/d3684PaY8URZpONTUo3OUi/TARWOT" style="color:var(--tarwot-text-information)">TARWOT (Figma)</a> • Tokens: <code>tokens.css</code></p>
+  </div>
+</body>
+</html>

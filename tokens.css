@@ -1,0 +1,312 @@
+/* ==========================================================
+   TARWOT design tokens
+   Source: Figma file TARWOT
+   https://www.figma.com/design/d3684PaY8URZpONTUo3OUi/TARWOT
+
+   Primitive variables translated to CSS custom properties.
+   Collections:
+   - Primitive: raw palette, scale and font/weight values
+   - Alias: semantic palette groups
+   - Mapped: contextual text/icon/surface/border colors
+   ========================================================== */
+
+:root {
+  /* ---------- Primitive colors ---------- */
+  --tarwot-color-bg: #fafafa;
+
+  --tarwot-color-cyan-50: #e6ffff;
+  --tarwot-color-cyan-100: #b0ffff;
+  --tarwot-color-cyan-200: #8affff;
+  --tarwot-color-cyan-300: #54ffff;
+  --tarwot-color-cyan-400: #33ffff;
+  --tarwot-color-cyan-500: #00ffff;
+  --tarwot-color-cyan-600: #00e8e8;
+  --tarwot-color-cyan-700: #00b5b5;
+  --tarwot-color-cyan-800: #008c8c;
+  --tarwot-color-cyan-900: #006b6b;
+
+  --tarwot-color-blue-50: #e6f2f6;
+  --tarwot-color-blue-100: #b0d6e4;
+  --tarwot-color-blue-200: #8ac2d7;
+  --tarwot-color-blue-300: #54a7c4;
+  --tarwot-color-blue-400: #3395b9;
+  --tarwot-color-blue-500: #007ba7;
+  --tarwot-color-blue-600: #007098;
+  --tarwot-color-blue-700: #005777;
+  --tarwot-color-blue-800: #00445c;
+  --tarwot-color-blue-900: #003446;
+
+  --tarwot-color-orange-50: #fdede8;
+  --tarwot-color-orange-100: #f9c8b6;
+  --tarwot-color-orange-200: #f6ae93;
+  --tarwot-color-orange-300: #f28862;
+  --tarwot-color-orange-400: #ef7143;
+  --tarwot-color-orange-500: #eb4e14;
+  --tarwot-color-orange-600: #d64712;
+  --tarwot-color-orange-700: #a7370e;
+  --tarwot-color-orange-800: #812b0b;
+  --tarwot-color-orange-900: #632108;
+
+  --tarwot-color-white-50: #ffffff;
+  --tarwot-color-white-100: #ffffff;
+  --tarwot-color-white-200: #ffffff;
+  --tarwot-color-white-300: #ffffff;
+  --tarwot-color-white-400: #ffffff;
+  --tarwot-color-white-500: #ffffff;
+  --tarwot-color-white-600: #e8e8e8;
+  --tarwot-color-white-700: #b5b5b5;
+  --tarwot-color-white-800: #8c8c8c;
+  --tarwot-color-white-900: #6b6b6b;
+
+  --tarwot-color-black-50: #e6e6e7;
+  --tarwot-color-black-100: #b0b1b4;
+  --tarwot-color-black-200: #8a8c90;
+  --tarwot-color-black-300: #54575d;
+  --tarwot-color-black-400: #33363d;
+  --tarwot-color-black-500: #00040d;
+  --tarwot-color-black-600: #00040c;
+  --tarwot-color-black-700: #000309;
+  --tarwot-color-black-800: #000207;
+  --tarwot-color-black-900: #000205;
+
+  --tarwot-color-red-50: #ffeaea;
+  --tarwot-color-red-100: #ffbebe;
+  --tarwot-color-red-200: #ff9e9e;
+  --tarwot-color-red-300: #ff7272;
+  --tarwot-color-red-400: #ff5656;
+  --tarwot-color-red-500: #ff2c2c;
+  --tarwot-color-red-600: #e82828;
+  --tarwot-color-red-700: #b51f1f;
+  --tarwot-color-red-800: #8c1818;
+  --tarwot-color-red-900: #6b1212;
+
+  --tarwot-color-yellow-50: #fdfbe6;
+  --tarwot-color-yellow-100: #f8f2b1;
+  --tarwot-color-yellow-200: #f5ec8b;
+  --tarwot-color-yellow-300: #f0e355;
+  --tarwot-color-yellow-400: #eddd35;
+  --tarwot-color-yellow-500: #e9d502;
+  --tarwot-color-yellow-600: #d4c202;
+  --tarwot-color-yellow-700: #a59701;
+  --tarwot-color-yellow-800: #807501;
+  --tarwot-color-yellow-900: #625901;
+
+  --tarwot-color-green-50: #edf8ec;
+  --tarwot-color-green-100: #c7e8c5;
+  --tarwot-color-green-200: #acdda9;
+  --tarwot-color-green-300: #86cd81;
+  --tarwot-color-green-400: #6fc469;
+  --tarwot-color-green-500: #4bb543;
+  --tarwot-color-green-600: #44a53d;
+  --tarwot-color-green-700: #358130;
+  --tarwot-color-green-800: #296425;
+  --tarwot-color-green-900: #204c1c;
+
+  /* ---------- Alias colors ---------- */
+  --tarwot-color-brand-50: var(--tarwot-color-cyan-50);
+  --tarwot-color-brand-100: var(--tarwot-color-cyan-100);
+  --tarwot-color-brand-200: var(--tarwot-color-cyan-200);
+  --tarwot-color-brand-300: var(--tarwot-color-cyan-300);
+  --tarwot-color-brand-400: var(--tarwot-color-cyan-400);
+  --tarwot-color-brand-500: var(--tarwot-color-cyan-500);
+  --tarwot-color-brand-600: var(--tarwot-color-cyan-600);
+  --tarwot-color-brand-700: var(--tarwot-color-cyan-700);
+  --tarwot-color-brand-800: var(--tarwot-color-cyan-800);
+  --tarwot-color-brand-900: var(--tarwot-color-cyan-900);
+
+  --tarwot-color-accent-50: var(--tarwot-color-blue-50);
+  --tarwot-color-accent-100: var(--tarwot-color-blue-100);
+  --tarwot-color-accent-200: var(--tarwot-color-blue-200);
+  --tarwot-color-accent-300: var(--tarwot-color-blue-300);
+  --tarwot-color-accent-400: var(--tarwot-color-blue-400);
+  --tarwot-color-accent-500: var(--tarwot-color-blue-500);
+  --tarwot-color-accent-600: var(--tarwot-color-blue-600);
+  --tarwot-color-accent-700: var(--tarwot-color-blue-700);
+  --tarwot-color-accent-800: var(--tarwot-color-blue-800);
+  --tarwot-color-accent-900: var(--tarwot-color-blue-900);
+
+  --tarwot-color-neutral-white-50: var(--tarwot-color-white-50);
+  --tarwot-color-neutral-white-100: var(--tarwot-color-white-100);
+  --tarwot-color-neutral-white-200: var(--tarwot-color-white-200);
+  --tarwot-color-neutral-white-300: var(--tarwot-color-white-300);
+  --tarwot-color-neutral-white-400: var(--tarwot-color-white-400);
+  --tarwot-color-neutral-white-500: var(--tarwot-color-white-500);
+  --tarwot-color-neutral-white-600: var(--tarwot-color-white-600);
+  --tarwot-color-neutral-white-700: var(--tarwot-color-white-700);
+  --tarwot-color-neutral-white-800: var(--tarwot-color-white-800);
+  --tarwot-color-neutral-white-900: var(--tarwot-color-white-900);
+
+  --tarwot-color-neutral-black-50: var(--tarwot-color-black-50);
+  --tarwot-color-neutral-black-100: var(--tarwot-color-black-100);
+  --tarwot-color-neutral-black-200: var(--tarwot-color-black-200);
+  --tarwot-color-neutral-black-300: var(--tarwot-color-black-300);
+  --tarwot-color-neutral-black-400: var(--tarwot-color-black-400);
+  --tarwot-color-neutral-black-500: var(--tarwot-color-black-500);
+  --tarwot-color-neutral-black-600: var(--tarwot-color-black-600);
+  --tarwot-color-neutral-black-700: var(--tarwot-color-black-700);
+  --tarwot-color-neutral-black-800: var(--tarwot-color-black-800);
+  --tarwot-color-neutral-black-900: var(--tarwot-color-black-900);
+
+  --tarwot-color-action-yellow-50: var(--tarwot-color-yellow-50);
+  --tarwot-color-action-yellow-100: var(--tarwot-color-yellow-100);
+  --tarwot-color-action-yellow-200: var(--tarwot-color-yellow-200);
+  --tarwot-color-action-yellow-300: var(--tarwot-color-yellow-300);
+  --tarwot-color-action-yellow-400: var(--tarwot-color-yellow-400);
+  --tarwot-color-action-yellow-500: var(--tarwot-color-yellow-500);
+  --tarwot-color-action-yellow-600: var(--tarwot-color-yellow-600);
+  --tarwot-color-action-yellow-700: var(--tarwot-color-yellow-700);
+  --tarwot-color-action-yellow-800: var(--tarwot-color-yellow-800);
+  --tarwot-color-action-yellow-900: var(--tarwot-color-yellow-900);
+
+  --tarwot-color-error-50: var(--tarwot-color-red-50);
+  --tarwot-color-error-100: var(--tarwot-color-red-100);
+  --tarwot-color-error-200: var(--tarwot-color-red-200);
+  --tarwot-color-error-300: var(--tarwot-color-red-300);
+  --tarwot-color-error-400: var(--tarwot-color-red-400);
+  --tarwot-color-error-500: var(--tarwot-color-red-500);
+  --tarwot-color-error-600: var(--tarwot-color-red-600);
+  --tarwot-color-error-700: var(--tarwot-color-red-700);
+  --tarwot-color-error-800: var(--tarwot-color-red-800);
+  --tarwot-color-error-900: var(--tarwot-color-red-900);
+
+  --tarwot-color-warning-50: var(--tarwot-color-orange-50);
+  --tarwot-color-warning-100: var(--tarwot-color-orange-100);
+  --tarwot-color-warning-200: var(--tarwot-color-orange-200);
+  --tarwot-color-warning-300: var(--tarwot-color-orange-300);
+  --tarwot-color-warning-400: var(--tarwot-color-orange-400);
+  --tarwot-color-warning-500: var(--tarwot-color-orange-500);
+  --tarwot-color-warning-600: var(--tarwot-color-orange-600);
+  --tarwot-color-warning-700: var(--tarwot-color-orange-700);
+  --tarwot-color-warning-800: var(--tarwot-color-orange-800);
+  --tarwot-color-warning-900: var(--tarwot-color-orange-900);
+
+  --tarwot-color-success-50: var(--tarwot-color-green-50);
+  --tarwot-color-success-100: var(--tarwot-color-green-100);
+  --tarwot-color-success-200: var(--tarwot-color-green-200);
+  --tarwot-color-success-300: var(--tarwot-color-green-300);
+  --tarwot-color-success-400: var(--tarwot-color-green-400);
+  --tarwot-color-success-500: var(--tarwot-color-green-500);
+  --tarwot-color-success-600: var(--tarwot-color-green-600);
+  --tarwot-color-success-700: var(--tarwot-color-green-700);
+  --tarwot-color-success-800: var(--tarwot-color-green-800);
+  --tarwot-color-success-900: var(--tarwot-color-green-900);
+
+  /* ---------- Mapped colors ---------- */
+  --tarwot-text-heading: var(--tarwot-color-neutral-black-500);
+  --tarwot-text-body: var(--tarwot-color-neutral-black-400);
+  --tarwot-text-placeholder: var(--tarwot-color-neutral-black-200);
+  --tarwot-text-on-color-heading: var(--tarwot-color-neutral-white-500);
+  --tarwot-text-on-color-body: var(--tarwot-color-neutral-white-500);
+  --tarwot-text-on-color-placeholder: var(--tarwot-color-neutral-white-700);
+  --tarwot-text-brand: var(--tarwot-color-brand-900);
+  --tarwot-text-brand-on-color: var(--tarwot-color-brand-500);
+  --tarwot-text-information: var(--tarwot-color-accent-900);
+  --tarwot-text-information-on-color: var(--tarwot-color-accent-500);
+  --tarwot-text-warning: var(--tarwot-color-warning-500);
+  --tarwot-text-warning-on-color: var(--tarwot-color-warning-500);
+  --tarwot-text-error: var(--tarwot-color-error-500);
+  --tarwot-text-error-on-color: var(--tarwot-color-error-500);
+  --tarwot-text-success: var(--tarwot-color-success-500);
+  --tarwot-text-success-on-color: var(--tarwot-color-success-500);
+
+  --tarwot-icon-primary: var(--tarwot-color-neutral-black-900);
+  --tarwot-icon-secondary: var(--tarwot-color-neutral-black-400);
+  --tarwot-icon-placeholder: var(--tarwot-color-neutral-black-200);
+  --tarwot-icon-on-color-primary: var(--tarwot-color-neutral-white-500);
+  --tarwot-icon-on-color-secondary: var(--tarwot-color-neutral-white-500);
+  --tarwot-icon-on-color-placeholder: var(--tarwot-color-neutral-white-700);
+  --tarwot-icon-brand: var(--tarwot-color-brand-900);
+  --tarwot-icon-brand-on-color: var(--tarwot-color-brand-500);
+  --tarwot-icon-information: var(--tarwot-color-accent-900);
+  --tarwot-icon-information-on-color: var(--tarwot-color-accent-500);
+  --tarwot-icon-warning: var(--tarwot-color-warning-500);
+  --tarwot-icon-warning-on-color: var(--tarwot-color-warning-500);
+  --tarwot-icon-error: var(--tarwot-color-error-500);
+  --tarwot-icon-error-on-color: var(--tarwot-color-error-500);
+  --tarwot-icon-success: var(--tarwot-color-success-500);
+  --tarwot-icon-success-on-color: var(--tarwot-color-success-500);
+
+  --tarwot-surface-light: var(--tarwot-color-bg);
+  --tarwot-surface-white: var(--tarwot-color-white-500);
+  --tarwot-surface-dark: var(--tarwot-color-neutral-black-500);
+  --tarwot-surface-card: var(--tarwot-color-neutral-white-500);
+  --tarwot-surface-card-darker: var(--tarwot-color-neutral-white-600);
+  --tarwot-surface-brand-dark: var(--tarwot-color-brand-900);
+  --tarwot-surface-brand-light: var(--tarwot-color-brand-50);
+  --tarwot-surface-brand: var(--tarwot-color-brand-500);
+  --tarwot-surface-information-dark: var(--tarwot-color-accent-900);
+  --tarwot-surface-information-light: var(--tarwot-color-accent-50);
+  --tarwot-surface-information: var(--tarwot-color-accent-500);
+  --tarwot-surface-warning-dark: var(--tarwot-color-warning-900);
+  --tarwot-surface-warning-light: var(--tarwot-color-warning-50);
+  --tarwot-surface-error-dark: var(--tarwot-color-error-900);
+  --tarwot-surface-error-light: var(--tarwot-color-error-50);
+  --tarwot-surface-success-dark: var(--tarwot-color-success-900);
+  --tarwot-surface-success-light: var(--tarwot-color-success-50);
+
+  --tarwot-border-primary-light: var(--tarwot-color-neutral-black-500);
+  --tarwot-border-primary-dark: var(--tarwot-color-neutral-white-500);
+  --tarwot-border-card: var(--tarwot-color-neutral-white-800);
+  --tarwot-border-card-light: var(--tarwot-color-neutral-white-600);
+  --tarwot-border-brand-dark: var(--tarwot-color-brand-900);
+  --tarwot-border-brand-light: var(--tarwot-color-brand-500);
+  --tarwot-border-information-dark: var(--tarwot-color-accent-500);
+  --tarwot-border-information-light: var(--tarwot-color-accent-900);
+  --tarwot-border-warning-dark: var(--tarwot-color-warning-500);
+  --tarwot-border-warning-light: var(--tarwot-color-warning-900);
+  --tarwot-border-error-dark: var(--tarwot-color-error-500);
+  --tarwot-border-error-light: var(--tarwot-color-error-900);
+  --tarwot-border-success-dark: var(--tarwot-color-success-500);
+  --tarwot-border-success-light: var(--tarwot-color-success-900);
+
+  /* ---------- Border widths (from scale) ---------- */
+  --tarwot-border-width-none: 0px;
+  --tarwot-border-width-25: 1px;
+  --tarwot-border-width-50: 2px;
+  --tarwot-border-width-100: 4px;
+  --tarwot-border-width-200: 8px;
+
+  /* ---------- Border radius (from scale) ---------- */
+  --tarwot-radius-none: 0px;
+  --tarwot-radius-50: 2px;
+  --tarwot-radius-100: 4px;
+  --tarwot-radius-200: 8px;
+  --tarwot-radius-300: 12px;
+  --tarwot-radius-pill: 512px;
+
+  /* ---------- Typography primitives ---------- */
+  --tarwot-font-heading: 'Asta Sans', sans-serif;
+  --tarwot-font-body: 'General Sans', sans-serif;
+
+  --tarwot-font-weight-regular: 400;
+  --tarwot-font-weight-medium: 500;
+  --tarwot-font-weight-semibold: 600;
+  --tarwot-font-weight-bold: 700;
+
+  /* Color styles map to the two type families in the file */
+  --tarwot-style-heading: 'Asta Sans';
+  --tarwot-style-body: 'General Sans';
+
+  /* ---------- Spacing / scale primitives ---------- */
+  --tarwot-space-0: 0px;
+  --tarwot-space-25: 1px;
+  --tarwot-space-50: 2px;
+  --tarwot-space-100: 4px;
+  --tarwot-space-200: 8px;
+  --tarwot-space-300: 12px;
+  --tarwot-space-400: 16px;
+  --tarwot-space-500: 20px;
+  --tarwot-space-600: 24px;
+  --tarwot-space-700: 28px;
+  --tarwot-space-800: 32px;
+  --tarwot-space-900: 36px;
+  --tarwot-space-1000: 40px;
+  --tarwot-space-1100: 48px;
+  --tarwot-space-1200: 56px;
+  --tarwot-space-1300: 64px;
+  --tarwot-space-1400: 72px;
+  --tarwot-space-1500: 96px;
+  --tarwot-space-1600: 128px;
+  --tarwot-space-1700: 256px;
+  --tarwot-space-1800: 512px;
+}
